@@ -6,7 +6,11 @@ import io.github.apace100.apoli.component.PowerHolderComponent
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking
 import net.minecraft.core.Holder
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.server.level.ServerPlayer
 import net.minecraft.tags.GameEventTags
+import net.minecraft.world.damagesource.DamageSource
+import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.gameevent.GameEvent
 import net.minecraft.world.level.gameevent.vibrations.VibrationSystem
 import net.minecraft.world.phys.Vec3
@@ -41,5 +45,27 @@ object EcholocationHandler {
 				)
 			)
 		}
+	}
+
+	/**
+	 * Attacking an echolocating player gives the attacker away as if they had been heard, however quiet or far they are.
+	 * Vanilla only emits a vibration for the victim, so sneaking attackers would otherwise stay hidden.
+	 */
+	@JvmStatic
+	fun onAttacked(victim: LivingEntity, source: DamageSource) {
+		if (victim !is ServerPlayer) return
+		val attacker = source.entity as? Player ?: return
+		if (attacker === victim || !PowerHolderComponent.hasPowerType(victim, EcholocationPowerType::class.java)) return
+		ServerPlayNetworking.send(
+			victim,
+			EchoPulseS2CPacket(
+				attacker.x,
+				attacker.y,
+				attacker.z,
+				1f,
+				VibrationSystem.getGameEventFrequency(GameEvent.ENTITY_DAMAGE),
+				attacker.id
+			)
+		)
 	}
 }

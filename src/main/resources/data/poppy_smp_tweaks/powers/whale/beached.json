@@ -167,9 +167,15 @@
 			]
 		},
 		"entity_action": {
-			"type": "origins:change_resource",
-			"resource": "*:*_dryness",
-			"change": 1
+			"type": "origins:if_else",
+			"condition": {
+				"type": "poppy_smp_tweaks:loses_moisture"
+			},
+			"if_action": {
+				"type": "origins:change_resource",
+				"resource": "*:*_dryness",
+				"change": 1
+			}
 		}
 	},
 	"soaking": {
@@ -227,9 +233,15 @@
 			]
 		},
 		"entity_action": {
-			"type": "origins:damage",
-			"amount": 1.0,
-			"damage_type": "minecraft:dry_out"
+			"type": "origins:if_else",
+			"condition": {
+				"type": "poppy_smp_tweaks:loses_moisture"
+			},
+			"if_action": {
+				"type": "origins:damage",
+				"amount": 1.0,
+				"damage_type": "poppy_smp_tweaks:thirst"
+			}
 		}
 	},
 	"badges": [
@@ -252,6 +264,13 @@
 			"sprite": "minecraft:textures/mob_effect/wither.png",
 			"text": {
 				"translate": "badge.poppy_smp_tweaks.whale.beached.dry"
+			}
+		},
+		{
+			"type": "origins:tooltip",
+			"sprite": "minecraft:textures/mob_effect/water_breathing.png",
+			"text": {
+				"translate": "badge.poppy_smp_tweaks.general.drying.breathing"
 			}
 		}
 	]

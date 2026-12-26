@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.PostChain
 import net.minecraft.server.packs.PackType
 import net.minecraft.server.packs.resources.ResourceManager
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.player.Player
 import org.joml.Matrix4f
 
 /**
@@ -115,6 +116,12 @@ object EcholocationRenderer {
 	@JvmStatic
 	fun isDetected(entity: Entity): Boolean =
 		active && entity !== Minecraft.getInstance().player && (heard.containsKey(entity.id) || sniffed.containsKey(entity.id))
+
+	/** True for sneaking players the echolocating player hasn't heard for [HEAT_MS] nor sniffed out: they aren't drawn at all. */
+	@JvmStatic
+	fun isUnnoticed(entity: Entity): Boolean =
+		activePower != null && entity is Player && entity.isShiftKeyDown &&
+			entity !== Minecraft.getInstance().player && !isDetected(entity)
 
 	/**
 	 * ARGB used as the entity's outline colour. Red = heat (0..1), green = 255 if sniffed (different palette),

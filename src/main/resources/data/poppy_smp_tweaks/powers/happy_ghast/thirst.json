@@ -84,21 +84,36 @@
 			"inverted": true
 		},
 		"entity_action": {
-			"type": "origins:change_resource",
-			"resource": "*:*_water",
-			"change": -10
+			"type": "origins:if_else",
+			"condition": {
+				"type": "poppy_smp_tweaks:loses_moisture"
+			},
+			"if_action": {
+				"type": "origins:change_resource",
+				"resource": "*:*_water",
+				"change": -10
+			}
 		}
 	},
 	"parched": {
-		"type": "origins:damage_over_time",
+		"type": "origins:action_over_time",
 		"interval": 20,
-		"damage": 1,
-		"damage_type": "poppy_smp_tweaks:thirst",
 		"condition": {
 			"type": "origins:resource",
 			"resource": "*:*_water",
 			"comparison": "==",
 			"compare_to": 0
+		},
+		"entity_action": {
+			"type": "origins:if_else",
+			"condition": {
+				"type": "poppy_smp_tweaks:loses_moisture"
+			},
+			"if_action": {
+				"type": "origins:damage",
+				"amount": 1.0,
+				"damage_type": "poppy_smp_tweaks:thirst"
+			}
 		}
 	},
 	"respawn": {
@@ -121,6 +136,13 @@
 			"sprite": "minecraft:textures/mob_effect/water_breathing.png",
 			"text": {
 				"translate": "badge.poppy_smp_tweaks.happy_ghast.thirst.details"
+			}
+		},
+		{
+			"type": "origins:tooltip",
+			"sprite": "minecraft:textures/mob_effect/water_breathing.png",
+			"text": {
+				"translate": "badge.poppy_smp_tweaks.general.drying.breathing"
 			}
 		}
 	]

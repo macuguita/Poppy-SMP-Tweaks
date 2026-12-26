@@ -1,6 +1,7 @@
 package com.macuguita.poppy_smp_tweaks.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.macuguita.poppy_smp_tweaks.mechanic.EcholocationHandler;
 import com.macuguita.poppy_smp_tweaks.power.type.BurrowPowerType;
 import com.macuguita.poppy_smp_tweaks.power.type.HitboxWidthPowerType;
 import com.macuguita.poppy_smp_tweaks.power.type.PreventMobTargetPowerType;
@@ -44,5 +45,11 @@ public class LivingEntityMixin {
 		if (cir.getReturnValue()) {
 			BurrowPowerType.onDamageTaken((LivingEntity) (Object) this);
 		}
+	}
+
+	// Regardless of the result, so hits blocked with a shield count too
+	@Inject(method = "hurt", at = @At("RETURN"))
+	private void poppy$revealAttacker(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
+		EcholocationHandler.onAttacked((LivingEntity) (Object) this, source);
 	}
 }

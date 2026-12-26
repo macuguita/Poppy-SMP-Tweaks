@@ -34,6 +34,13 @@
 			"text": {
 				"translate": "badge.poppy_smp_tweaks.warden.echolocation.sound"
 			}
+		},
+		{
+			"type": "origins:tooltip",
+			"sprite": "minecraft:textures/mob_effect/invisibility.png",
+			"text": {
+				"translate": "badge.poppy_smp_tweaks.warden.echolocation.sneaking"
+			}
 		}
 	]
 }

@@ -10,6 +10,7 @@
 			{
 				"type": "poppy_smp_tweaks:sniff",
 				"radius": 48,
+				"sneaking_radius": 16,
 				"duration": 200
 			},
 			{

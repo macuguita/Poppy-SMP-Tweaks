@@ -4,6 +4,7 @@ import com.macuguita.poppy_smp_tweaks.PoppySMPTweaks
 import com.macuguita.poppy_smp_tweaks.condition.type.entity.BurrowCombatLockedEntityConditionType
 import com.macuguita.poppy_smp_tweaks.condition.type.entity.BurrowOnSculkEntityConditionType
 import com.macuguita.poppy_smp_tweaks.condition.type.entity.HostileEntityConditionType
+import com.macuguita.poppy_smp_tweaks.condition.type.entity.LosesMoistureEntityConditionType
 import io.github.apace100.apoli.condition.ConditionConfiguration
 import io.github.apace100.apoli.condition.type.EntityConditionType
 import io.github.apace100.apoli.registry.ApoliRegistries
@@ -18,6 +19,9 @@ object ModEntityConditionTypes {
 
 	val HOSTILE: ConditionConfiguration<HostileEntityConditionType> =
 		register(ConditionConfiguration.simple(PoppySMPTweaks.id("hostile"), ::HostileEntityConditionType))
+
+	val LOSES_MOISTURE: ConditionConfiguration<LosesMoistureEntityConditionType> =
+		register(ConditionConfiguration.simple(PoppySMPTweaks.id("loses_moisture"), ::LosesMoistureEntityConditionType))
 
 	fun register() {}
 
