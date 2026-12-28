@@ -9,7 +9,9 @@
 		"poppy_smp_tweaks:general/fifteen_hearts",
 		"poppy_smp_tweaks:animal/attack_damage",
 		"origins:carnivore",
-		"origins:water_breathing"
+		"origins:water_breathing",
+		"origins:swim_speed",
+		"origins:aqua_affinity"
 	],
 	"icon": {
 		"id": "poppy_smp_tweaks:firefly_poop",
